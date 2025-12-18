@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLT CLUSTER | PAINEL OFICIAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #22c55e;
+    --danger: #ff4d4d;
+    --warning: #facc15;
+    --cyber: #00f2ff;
+    --bg-body: #050506;
+    --surface: #0f0f11;
+    --border: rgba(255, 255, 255, 0.05);
+    --text-main: #ffffff;
+    --text-dim: #888888;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    background-image: radial-gradient(circle at 50% -10%, #161a1e 0%, #050506 70%);
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+header {
+    padding: 60px 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+}
+
+.logo-area h1 { font-family: 'Syncopate', sans-serif; font-size: 2.2rem; letter-spacing: -1px; }
+.logo-area span { color: var(--primary); font-size: 0.8rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+
+.hw-info { text-align: right; border-right: 3px solid var(--primary); padding-right: 20px; }
+.hw-info h2 { font-size: 1rem; color: var(--primary); font-weight: 900; }
+
+/* GRID PRINCIPAL - PC */
+.main-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 380px; 
+    gap: 30px; 
+    align-items: start;
+}
+
+.section-label {
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.server-list { display: flex; flex-direction: column; gap: 8px; }
+
+.server-row {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.server-row::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center 30%;
+    opacity: 0.12;
+    z-index: 0;
+}
+
+.island::before { background-image: url('https://gamingbolt.com/wp-content/uploads/2017/05/ark-survival-evolved-rex.jpg'); } 
+.ragnarok::before { background-image: url('https://i.pinimg.com/originals/1b/94/a3/1b94a377d667c4e5186f809968430e3d.jpg'); } 
+.fjordur::before { background-image: url('https://survivetheark.com/uploads/monthly_2022_01/Fjordhawk_Small.jpg.5b3303650209930f9a2e8876a4df8727.jpg'); } 
+
+.row-info { z-index: 1; }
+.status-line { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; gap: 8px; margin-bottom: 5px; color: var(--primary); }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+
+.map-name { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.5px; }
+.pvp-tag { background: rgba(34, 197, 94, 0.1); color: var(--primary); padding: 2px 8px; border-radius: 3px; font-size: 0.6rem; margin-left: 8px; vertical-align: middle; border: 1px solid rgba(34, 197, 94, 0.2); }
+
+.player-count { text-align: right; z-index: 1; }
+.count-num { font-size: 1.4rem; font-weight: 900; display: block; color: #fff; }
+.count-label { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+
+.sidebar { display: flex; flex-direction: column; gap: 20px; }
+.info-card { background: var(--surface); border: 1px solid var(--border); padding: 22px; }
+.info-card h3 { font-size: 0.75rem; color: var(--primary); margin-bottom: 15px; text-transform: uppercase; border-left: 2px solid var(--primary); padding-left: 10px; }
+
+.rate-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 8px; }
+.rate-val { font-weight: 700; color: #fff; }
+.shield-val { color: var(--warning); font-weight: 700; }
+.cyber-val { color: var(--cyber); font-weight: 700; font-family: 'Syncopate', sans-serif; font-size: 0.6rem; }
+
+.copy-box {
+    grid-column: span 2;
+    background: linear-gradient(90deg, #0d0d0f, #151518);
+    padding: 40px;
+    text-align: center;
+    border: 1px solid var(--primary);
+    margin-top: 10px;
+}
+
+.btn-copy {
+    background: var(--primary);
+    color: #000;
+    padding: 18px 50px;
+    border: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 1rem;
+    clip-path: polygon(4% 0, 100% 0, 96% 100%, 0% 100%);
+}
+
+.game-config { margin-top: 25px; display: flex; flex-direction: column; gap: 12px; }
+.game-config h4 { font-size: 0.7rem; text-transform: uppercase; color: var(--primary); margin-bottom: 5px; }
+.game-config ul { list-style: inside disc; line-height: 1.6; color: #fff; font-size: 0.85rem; opacity: 0.9; }
+
+footer { text-align: center; margin-top: 50px; color: var(--text-dim); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; }
+
+/* ========================================================== */
+/* MOBILE PRESERVADO (IDÊNTICO AO ANTERIOR) */
+/* ========================================================== */
+@media (max-width: 900px) {
+    .main-grid { display: flex; flex-direction: column; gap: 40px; }
+    .server-list { width: 100%; }
+    .server-row { height: auto; padding: 25px; flex-direction: row; justify-content: space-between; }
+    section { order: 1; width: 100%; }
+    aside.sidebar { order: 3; width: 100%; }
+    .copy-box { order: 2; grid-column: auto; width: 100%; padding: 30px 15px; }
+    header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .hw-info { text-align: left; border-right: none; border-left: 3px solid var(--primary); padding-left: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<header>
+    <div class="logo-area">
+        <span>Servidor Dedicado PvP Brasileiro</span>
+        <h1>CLT CLUSTER</h1>
+    </div>
+    <div class="hw-info">
+        <p style="color: var(--text-dim)">INFRAESTRUTURA DEDICADA</p>
+        <h2>i5 14600k | 32GB RAM</h2>
+    </div>
+</header>
+
+<div class="main-grid">
+    <section>
+        <span class="section-label">Status dos Reinos Ativos</span>
+        <div class="server-list">
+            <div class="server-row island">
+                <div class="row-info">
+                    <div class="status-line"><span class="dot"></span> online agora</div>
+                    <div class="map-name">The Island <span class="pvp-tag">PvP</span></div>
+                </div>
+                <div class="player-count">
+                    <span class="count-num">1 / 8</span>
+                    <span class="count-label">jogadores</span>
+                </div>
+            </div>
+
+            <div class="server-row ragnarok">
+                <div class="row-info">
+                    <div class="status-line"><span class="dot"></span> online agora</div>
+                    <div class="map-name">Ragnarok <span class="pvp-tag">PvP</span></div>
+                </div>
+                <div class="player-count">
+                    <span class="count-num">0 / 8</span>
+                    <span class="count-label">jogadores</span>
+                </div>
+            </div>
+
+            <div class="server-row fjordur">
+                <div class="row-info">
+                    <div class="status-line"><span class="dot"></span> online agora</div>
+                    <div class="map-name">Fjordur <span class="pvp-tag">PvP</span></div>
+                </div>
+                <div class="player-count">
+                    <span class="count-num">0 / 8</span>
+                    <span class="count-label">jogadores</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-config">
+            <h4>⚙️ Configurações Ativas (Z:\ARKServer)</h4>
+            <ul>
+                <li>Harvest: <strong>x2.0</strong> | Taming: <strong>x3.0</strong> | XP: <strong>x1.5</strong></li>
+                <li>Hatch Speed: <strong>x8.0</strong> | Mature Speed: <strong>x5.0</strong></li>
+                <li>Auto-Save: <strong>15 min</strong> | Backups: <strong>Diários</strong></li>
+                <li>Stacks: <strong>x2.0</strong></li>
+                <li>Danos flutuantes e Barras de Vida Ativadas</li>
+                <li>Isolated Cluster: <strong>Saved\Cluster</strong></li>
+            </ul>
+        </div>
+    </section>
+
+    <aside class="sidebar">
+        <span class="section-label">Protocolo de Defesa Cyber</span>
+        <div class="info-card" style="border-color: var(--cyber); background: rgba(0, 242, 255, 0.02);">
+            <h3 style="color: var(--cyber); border-color: var(--cyber);">Network Shielding</h3>
+            <div class="rate-row"><span>Firewall Inbound</span> <span class="cyber-val">STEALTH</span></div>
+            <div class="rate-row"><span>RCON Tunnel</span> <span class="cyber-val">PORT 27020</span></div>
+            <div class="rate-row"><span>Query Filter</span> <span class="cyber-val">ACTIVE</span></div>
+            <div class="rate-row"><span>L7 Anti-Flood</span> <span class="cyber-val">ENABLED</span></div>
+        </div>
+
+        <span class="section-label">Integridade de Hardware</span>
+        <div class="info-card">
+            <h3>System Health</h3>
+            <div class="rate-row"><span>i5 14600K</span> <span class="rate-val">14-Cores 20-Threads ACTIVE</span></div>
+            <div class="rate-row"><span>32GB RAM</span> <span class="rate-val">STABLE CLOCK</span></div>
+            <div class="rate-row"><span>NVMe R/W</span> <span class="rate-val">7.5GB/s</span></div>
+            <div class="rate-row"><span>Hibernation</span> <span class="rate-val">DISABLED</span></div>
+        </div>
+    </aside>
+
+    <div class="copy-box">
+        <span class="section-label" style="color: var(--primary)">Acesso Exclusivo à Versão Beta</span>
+        <h2 style="font-family: 'Syncopate'; font-size: 2.2rem; letter-spacing: 3px; margin: 15px 0;">CLT_BETA</h2>
+        <button class="btn-copy" onclick="copyId()">Copiar Identificador</button>
+    </div>
+</div>
+
+<footer>
+    © 2025 CLT CLUSTER | Z:\ARKServer | AMBIENTE CRIPTOGRAFADO AES-256
+</footer>
+
+</div>
+
+<script>
+function copyId() {
+    navigator.clipboard.writeText("CLT_BETA").then(() => {
+        const btn = document.querySelector('.btn-copy');
+        btn.innerText = "ACESSO LIBERADO!";
+        btn.style.color = "var(--cyber)";
+        setTimeout(() => { 
+            btn.innerText = "Copiar Identificador"; 
+            btn.style.color = "#000";
+        }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>
